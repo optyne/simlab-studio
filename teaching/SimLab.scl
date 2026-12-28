@@ -1,0 +1,39 @@
+DATA_BLOCK "SimLab"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+ VAR
+    X0 : Bool;
+    X1 : Bool;
+    X2 : Bool;
+    X3 : Bool;
+    X4 : Bool;
+    X5 : Bool;
+    X6 : Bool;
+    X7 : Bool;
+    X10 : Bool;
+    X11 : Bool;
+    X12 : Bool;
+    X13 : Bool;
+    X14 : Bool;
+    X15 : Bool;
+    X16 : Bool;
+    X17 : Bool;
+    Y0 : Bool;
+    Y1 : Bool;
+    Y2 : Bool;
+    Y3 : Bool;
+    Y4 : Bool;
+    Y5 : Bool;
+    Y6 : Bool;
+    Y7 : Bool;
+    Y10 : Bool;
+    Y11 : Bool;
+    Y12 : Bool;
+    Y13 : Bool;
+    Y14 : Bool;
+    Y15 : Bool;
+    Y16 : Bool;
+    Y17 : Bool;
+ END_VAR
+BEGIN
+END_DATA_BLOCK

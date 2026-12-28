@@ -1,0 +1,8 @@
+#!/bin/sh
+cd "$(dirname "$0")/../Resources" || exit 1
+arch=x86_64
+if [ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then arch=aarch64; fi
+logs="$HOME/Library/Logs/SimLab"
+mkdir -p "$logs"
+exec >"$logs/startup.log" 2>&1
+"./$arch/python/bin/python3.12" -I -B "$PWD/main.py" "$arch" || /usr/bin/osascript -e 'display alert "SimLab Studio 啟動失敗" message "請確認沒有其他 SimLab 視窗正在執行。詳細紀錄請見 ~/Library/Logs/SimLab/startup.log"'

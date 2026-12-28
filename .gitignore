@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.log
+*.pem
+*.key
+*.der
+*.dmg
+.DS_Store
+src/assembly.html
+src/index.html
+src/check.js
+src/line.png

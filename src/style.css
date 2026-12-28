@@ -1,0 +1,13 @@
+#list{overflow:auto;padding:10px}#list button{display:block;width:100%;text-align:left}#list button.on{background:#126557}#prop input[type=number]{width:84px}#prop select{max-width:160px}#prop .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#prop .tri input{width:100%}#prop .tri label{display:block;color:#a4bbc5;font-size:11px}#prop h3{margin:7px 0 12px}#prop .row{margin-top:10px}#prop small{line-height:1.7}#settings{padding:12px 0!important;max-width:100%}#drive{width:630px}#drive input{width:76%}#signals{max-height:37vh;overflow:auto}#io button{white-space:normal;min-height:29px}#io b{top:0}footer label{margin-left:12px;white-space:nowrap;font-size:11px}#stage{flex:1}#parts button{font-size:12px}#quick select{border:0}#help{line-height:1.65}#lesson{margin-right:6px}#view canvas{touch-action:none}#prop .stat{color:#65e9cf}#parts img{height:65px}#io .on{opacity:1}#mode{white-space:nowrap}@media(max-width:900px){#doc,footer label,#dup,#remove{display:none}.library{width:205px}}
+footer select{height:23px;padding:1px 5px;background:#242f37;border-color:#46525f;font-size:11px;margin-left:4px}footer #stage{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){footer label:has(#grid),footer label:has(#snap){display:block;margin-left:4px}}
+#handles{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:none;font:700 12px system-ui;filter:drop-shadow(0 1px 2px #0005)}
+#handles polyline{stroke-linejoin:round;stroke-linecap:round}
+#gtools,#hint{position:absolute;z-index:4;display:flex;align-items:center;gap:4px;padding:4px;background:#18232ef5;color:#e7eff7;border:1px solid #54636c;box-shadow:0 3px 12px #0002;border-radius:5px}
+#gtools{top:12px;right:12px;font-size:12px}#gtools button{padding:5px 7px}#gtools .active{background:#14877f}#gtools select{font-size:12px;padding:4px}
+#hint{pointer-events:none;color:#63efd7;font-weight:600;padding:6px 10px;font-variant-numeric:tabular-nums}
+#quick label{display:flex;align-items:center;padding:4px 8px 4px 4px;gap:3px;border-right:1px solid #475463;font-size:12px}
+aside.dockRight{left:auto;right:calc(clamp(236px,19vw,310px) + 12px);top:63px;max-height:calc(100% - 76px)}
+main:has(.library[hidden]) aside.dockRight{right:12px}
+#view:has(#gtools:not([hidden])) .views{top:12px}
+@media(max-width:960px){#gtools{top:54px}aside.dockRight{top:100px;max-height:calc(100% - 113px)}}

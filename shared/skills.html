@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimLab Studio · 工業 4.0 設備模擬</title><style>/*STYLE8*/</style>
+<body><header><div class="brand"><svg viewBox="0 0 32 32"><path fill="#42d5bf" d="M16 1 30 9v7L16 8 7 13l16 9-6 4L2 17V9Z"/><path fill="#e9fffa" d="M30 18v5l-14 8L2 23v-5l14 8 9-5-14-8 5-3Z"/></svg>SimLab <b>STUDIO</b></div>
+<div id="menus">
+<div><button>檔案</button><nav><button onclick="panel(3)">設備配置…</button><button id="blank">新增空白場景<kbd>Ctrl N</kbd></button><button id="example">載入示範產線</button><hr><button id="openFile">開啟場景…<kbd>Ctrl O</kbd></button><input hidden id="project" type="file" accept=".json"><button id="saveFile">儲存場景…<kbd>Ctrl S</kbd></button><hr><a href="index.html">丙級實習台</a></nav></div>
+<div><button>編輯</button><nav><button onclick="fire('undo')">復原<kbd>Ctrl Z</kbd></button><button onclick="fire('redo')">重做<kbd>Ctrl Y</kbd></button><hr><button onclick="rotate9()">旋轉元件<kbd>R</kbd></button><button onclick="remove9()">移除元件<kbd>Del</kbd></button></nav></div>
+<div><button>檢視</button><nav><button onclick="toggleLib()">元件庫<kbd>B</kbd></button><button onclick="panel(0)">屬性<kbd>P</kbd></button><button onclick="panel(2)">即時 I/O<kbd>I</kbd></button><button onclick="fire('focus')">專注模式<kbd>Tab</kbd></button><button onclick="full()">全螢幕</button><hr><div id="options"><label><input type="checkbox" id="guide" checked> 安裝導引</label>
+<label><input type="checkbox" id="gridshow"> 地面格線</label><label><input type="checkbox" id="tags"> 顯示標籤</label><label><input type="checkbox" id="rays" checked> 感測光束</label><label><input type="checkbox" id="snap" checked> 吸附</label>
+<label><input id="room" checked type="checkbox"> 廠房環境</label></div></nav></div>
+<div><button>驅動程式</button><nav><button onclick="drivers()">控制來源與連線…</button><button id="config">Siemens I/O 對應…</button><button onclick="panel(2)">訊號監看</button></nav></div>
+<div><button>說明</button><nav><button onclick="$('help').showModal()">操作與快捷鍵<kbd>F1</kbd></button><button onclick="panel(3)">設備配置</button><button onclick="audit()">檢查組裝</button></nav></div></div>
+<div id="doc">工業 4.0　 /　設備模擬</div><button id="ext" title="全螢幕" onclick="full()" data-icon="expand"></button></header>
+<div class="bar">
+<div class="cluster"><button data-icon="new" title="空白場景" onclick="fire('blank')"></button><button data-icon="folder" title="開啟" onclick="fire('openFile')"></button><button data-icon="save" title="儲存" onclick="fire('saveFile')"></button><i></i><button id="undo" title="復原" data-icon="undo"></button><button id="redo" title="重做" data-icon="redo"></button><i></i><button id="edit" title="編輯場景" data-icon="edit"></button></div>
+<div class="cluster transport"><button id="reset" title="重置" data-icon="reset"></button><button id="play" title="執行（空白鍵）" data-icon="play"></button><button id="pause" title="暫停或繼續（空白鍵）" data-icon="pause"></button><button id="step" title="單步 0.1 秒" data-icon="step"></button><select id="speed" aria-label="模擬速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div class="cluster right"><button id="sourceBtn" onclick="drivers()" data-icon="plug"><span id="sourceName">手動 I/O</span></button><button id="link" hidden>連線</button><i></i><button id="estop" class="stop"><em></em>急停</button></div>
+</div>
+<main>
+<div class="rail">
+<button id="pickBtn" data-icon="pointer" class="on" title="選取與移動（V）"></button><button id="orbitBtn" data-icon="orbit" title="環繞鏡頭（C）"></button><button id="panBtn" data-icon="pan" title="平移鏡頭（H）"></button>
+<button data-icon="rotate" title="旋轉所選元件（R）" onclick="rotate9()"></button><button data-icon="frame" title="聚焦元件（F）" onclick="locate()"></button>
+<i></i><button id="libBtn" data-icon="parts" title="元件庫（B）" onclick="toggleLib()"></button><button id="propBtn" data-icon="sliders" title="屬性（P）" onclick="panel(0)"></button><button id="ioBtn" data-icon="io" title="即時 I/O（I）" onclick="panel(2)"></button><button id="jobBtn" data-icon="box" title="工件（J）" onclick="panel(1)"></button><button id="logBtn" data-icon="log" title="事件紀錄" onclick="$('events').showModal()"></button><div class="fill"></div><button id="focus" title="專注模式（Tab）" data-icon="hide"></button><button data-icon="help" title="快捷鍵（F1）" onclick="$('help').showModal()"></button></div>
+<div id="view"><div class="views"><button onclick="homeView()" title="立體" data-icon="box"></button><button onclick="homeView(1)">正視</button><button onclick="homeView(2)">俯視</button></div><div id="overlay"></div><div id="msg9" hidden></div><div id="axes"><svg viewBox="-41 -41 82 82"></svg></div>
+<div id="quick"><button id="addPart" onclick="panel(1)" data-icon="box">放料</button><button id="quickClear" onclick="fire('clear')" hidden>清空出料格</button></div>
+<div id="zoom"><button title="縮小" onclick="enlarge(.83)">−</button><button title="重設鏡頭" id="ztext" onclick="homeView()">100%</button><button title="放大" onclick="enlarge(1.2)">＋</button></div>
+</div>
+<aside hidden><div class="tabs"><button>屬性</button><button>工件</button><button>I/O</button><button>配置</button></div><button class="close" title="關閉" onclick="hidePanel()">×</button>
+<div id="prop"></div><div id="manage"><div class="row"><b>進料</b><select id="kind"><option>方塑膠</option><option>方金屬</option><option>圓塑膠</option></select><select id="pose"><option>正向</option><option>反向</option></select><button id="place">＋ 放料</button><button id="clear">清空出料格</button><button id="removeParts">移除在製工件</button></div><div id="slots"></div><p id="stock"></p></div>
+<div hidden id="io"><b>IN　感測回授</b><b>OUT　驅動輸出</b></div>
+<div hidden id="report"><h3>設備配置</h3><p>選擇起始機構。可調整每個元件，再用 ⌘S 另存場景。</p>
+<select id="kit"><option>54 分區 · 判料、蓋印與整列</option><option>54 全國 A · 四格存取</option><option>55 全國 · 分類搬運</option><option>單站 · 皮帶與光電</option><option>空白工作區</option></select>
+<label><input type="checkbox" id="noHeads"> 拆下感測器</label><label><input type="checkbox" id="noWire"> 清空 I/O 配線</label>
+<button class="go" id="installKit">載入配置</button><p>依競賽設備改編。四格存取使用 XZ 夾爪，分類搬運使用秤台與整列台，改為 65% 帶速並拆下姿勢感測器。未模擬 RFID 讀寫。</p>
+<a target="_blank" href="https://www.wdasec.gov.tw/News_Content.aspx?n=BE1CD914D1A8176B&amp;sms=FDDD385F34312990&amp;s=AA4E703AE44458CD">54 全國</a>　<a target="_blank" href="https://www.wdasec.gov.tw/News_Content.aspx?n=BE1CD914D1A8176B&amp;sms=FDDD385F34312990&amp;s=5C80462BF2A83352">55 全國</a>　<a target="_blank" href="https://www.wdasec.gov.tw/News_Content.aspx?n=BE1CD914D1A8176B&amp;sms=FDDD385F34312990&amp;s=2AF8645798AE39A4">54 分區</a></div></aside>
+<div class="library"><div class="title"><strong>元件庫</strong><button title="收合" onclick="toggleLib()">»</button></div><div class="switch"><button id="machines" class="on">機構</button><button id="sensors">感測器</button></div><input id="search" placeholder="搜尋元件…" type="search" aria-label="搜尋元件"><div id="parts"></div><div id="counts"></div></div>
+</main><footer><button id="mode">編輯</button><div id="stage"></div><button id="validate">檢查組裝</button><span id="coord10"></span><button id="conn" onclick="drivers()">離線模擬</button></footer>
+<dialog id="drive"><div class="title">驅動程式<button onclick="$('drive').close()">×</button></div><div class="pad"><p>控制來源</p><select id="driver" aria-label="驅動方式"><option value="hand">手動 I/O</option><option value="skills">OPC UA 伺服器</option><option value="skillsplc">Siemens PLC 用戶端連線</option></select><p id="explain"></p><button onclick="fire('config')">Siemens I/O 對應</button> <button id="connectNow" class="go">套用</button></div></dialog>
+<dialog id="events"><div class="title">事件紀錄<button onclick="$('events').close()">×</button></div><div class="pad"><button id="save">匯出 CSV</button><div id="logs"></div></div></dialog>
+<dialog id="help"><div class="title">SimLab Studio　／　操作<button onclick="$('help').close()">×</button></div><div class="pad">檔案 → 新增空白場景，將元件從右側拖入工作區。點選已安裝的元件可調整屬性。感測器要先有對應的安裝機構。<hr>
+V 選取與移動　 C 環繞　 H 平移　 R 旋轉　 F 聚焦<br>滾輪縮放　右鍵平移　雙擊復位　Delete 拆除<br>B 元件庫　P 屬性　I 即時 I/O　J 工件　Tab 專注模式<br>空白鍵 執行或暫停　Esc 關閉面板<br>⌘S 儲存　⌘O 開啟　⌘Z 復原　⇧⌘Z 重做<hr>本模型依競賽題本估算。連線需用本機版。急停僅停止模擬，無法控制現場設備。</div></dialog>
+<dialog id="settings"><div class="row"><b>Siemens　／　節點對應</b><button style="margin-left:auto" onclick="$('settings').close()">關閉</button></div><p>僅供 Siemens 模式。儲存後選 Siemens PLC 用戶端連線。使用隔離實習 DB。IN 由模擬器寫入，OUT 由 PLC 控制。需加密時將憑證放入應用程式選單的 PLC 設定資料夾，安全設定格式見欄位提示。</p>
+<div class="row"><input type="file" id="load" accept=".json"><button id="download">匯出</button><button id="persist" class="go">儲存到本機</button><span id="cfgMsg"></span></div>
+<label>伺服器端點<input id="endpoint" value="opc.tcp://127.0.0.1:4840"></label><label>安全設定<input id="security" placeholder="Basic256Sha256,SignAndEncrypt,client.der,client.pem,server.der"></label><div id="signals"></div></dialog>
+<dialog id="audit"><div class="row"><b>產線檢查</b><button onclick="$('audit').close()" style="margin-left:auto">關閉</button></div><div id="checks"></div></dialog>
+<!--CODE-->
